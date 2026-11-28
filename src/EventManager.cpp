@@ -31,6 +31,85 @@ Subscriber EventManager::CreateSubscriber(const std::string& ownerName, void(*ev
     return {&ownerName, eventLogic};
 }
 
+void EventManager::SortEventSubscribers(size_t eventIndex)
+{
+    // std::cout << "[EVENTS] Sorting " << m_EventNames[eventIndex] << " event subscriber list..." << std::endl;
+
+    auto& subscriberList{m_EventSubscribers[eventIndex]};
+    size_t lastFoundElement{};
+
+    for(size_t i{0} ; i < subscriberList.size() ; ++i)
+    {
+        if(subscriberList[i].OwnerName == nullptr)
+        {
+            if(lastFoundElement < i) lastFoundElement = i;
+            for(size_t k{lastFoundElement+1} ; k < subscriberList.size() ; ++k)
+            {
+                if(subscriberList[k].OwnerName != nullptr)
+                {
+                    subscriberList[i] = subscriberList[k];
+                    subscriberList[k] = {};
+                    lastFoundElement = k;
+                    break;
+                }
+                else if(k == subscriberList.size() - 1)
+                {
+                    return;
+                }
+            }
+        }
+    }
+}
+
+void EventManager::SortEventSubscribers(size_t eventIndex, size_t startIndex)
+{
+    // std::cout << "[EVENTS] Sorting " << m_EventNames[eventIndex] << " event subscriber list..." << std::endl;
+
+    auto& subscriberList{m_EventSubscribers[eventIndex]};
+    size_t lastFoundElement{};
+
+    for(size_t i{startIndex} ; i < subscriberList.size() ; ++i)
+    {
+        if(subscriberList[i].OwnerName == nullptr)
+        {
+            if(lastFoundElement < i) lastFoundElement = i;
+            for(size_t k{lastFoundElement+1} ; k < subscriberList.size() ; ++k)
+            {
+                if(subscriberList[k].OwnerName != nullptr)
+                {
+                    subscriberList[i] = subscriberList[k];
+                    subscriberList[k] = {};
+                    lastFoundElement = k;
+                    break;
+                }
+                else if(k == subscriberList.size() - 1)
+                {
+                    return;
+                }
+            }
+        }
+    }
+}
+
+void EventManager::PrintEventSubscribers(size_t eventIndex) const
+{
+    const auto& subscriberList{m_EventSubscribers[eventIndex]};
+
+    std::cout << "[EVENTS] Printing subscribers to " << m_EventNames[eventIndex] << ":\n";
+
+    for(size_t i{0} ; i < subscriberList.size() ; ++i)
+    {
+        if(subscriberList[i].OwnerName != nullptr)
+        {
+            std::cout << "[EVENTS] sub[" << i << "]: " << *subscriberList[i].OwnerName << "\n";
+        }
+        else
+        {
+            std::cout << "[EVENTS] sub[" << i << "]: NO_SUBSCRIBER\n";
+        }
+    }
+}
+
 void EventManager::SubscribeToEvent(EventID event, const Subscriber& newSub)
 {
     size_t eventIndex{static_cast<size_t>(event)};
@@ -55,12 +134,18 @@ void EventManager::SubscribeToEvent(EventID event, const Subscriber& newSub)
 void EventManager::DesubscribeFromEvent(EventID event, const std::string& subOwnerName)
 {
     size_t eventIndex{static_cast<size_t>(event)};
-    for(auto& sub : m_EventSubscribers[eventIndex])
+    auto& subscriberList{m_EventSubscribers[eventIndex]};
+    for(size_t i{0} ; i < subscriberList.size() ; ++i)
     {
-        if(sub.OwnerName == nullptr) break;
-        if(*sub.OwnerName == subOwnerName)
+        if(subscriberList[i].OwnerName == nullptr) break;
+        if(*subscriberList[i].OwnerName == subOwnerName)
         {
-            sub = {};
+            // PrintEventSubscribers(eventIndex);
+            // std::cout << "[EVENTS] Removing " << *subscriberList[i].OwnerName << " from subscribers to " << m_EventNames[eventIndex] << " event..." << std::endl;
+            subscriberList[i] = {};
+            // PrintEventSubscribers(eventIndex);
+            SortEventSubscribers(eventIndex, i);
+            // PrintEventSubscribers(eventIndex);
             std::cout << "[EVENTS] " << subOwnerName << " desubscribed from " << m_EventNames[eventIndex] << " event successfully" << std::endl;
             return;
         }

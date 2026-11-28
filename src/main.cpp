@@ -18,6 +18,17 @@
 const char *prev_dir{ GetWorkingDirectory() };
 const char *app_dir{ GetApplicationDirectory() };
 
+// test
+void testFunc(EventID event)
+{
+    size_t eventIndex = static_cast<size_t>(event);
+    std::cout << "event test function, event: " << eventIndex << std::endl;
+}
+void test2Func(EventID event)
+{
+
+}
+
 int main(void) {
 
     int windowDimensions[2]{ 768 , 768 }; // width , height
@@ -38,13 +49,22 @@ int main(void) {
     engine.Init();
     EntityMng::init(engine.Events);
 
+    const std::string TEST_NAME{"EventTest"};   // test
+    const std::string TEST_NAME2{"EventTest2"};   // test
+
     // SET EVENT SUBSCRIBERS
     {
         Subscriber audioSub{EventManager::CreateSubscriber(AudioManager::NAME, AudioManager::PlayEventSound)};
+        Subscriber testSub{EventManager::CreateSubscriber(TEST_NAME, testFunc)};   // test
+        Subscriber testSub2{EventManager::CreateSubscriber(TEST_NAME2, test2Func)};   // test
         engine.Events.SubscribeToEvent(EventID::HeartCollected, audioSub);
         engine.Events.SubscribeToEvent(EventID::CoinCollected, audioSub);
         engine.Events.SubscribeToEvent(EventID::GemCollected, audioSub);
         engine.Events.SubscribeToEvent(EventID::EnemyKilled, audioSub);
+        engine.Events.SubscribeToEvent(EventID::CoinCollected, testSub); // test
+        engine.Events.SubscribeToEvent(EventID::EnemyKilled, testSub);  // test
+        engine.Events.SubscribeToEvent(EventID::CoinCollected, testSub2); // test
+        engine.Events.SubscribeToEvent(EventID::EnemyKilled, testSub2);  // test
     }
     
     g_MapPosCorrection = {
@@ -99,6 +119,10 @@ int main(void) {
     engine.Events.DesubscribeFromEvent(EventID::CoinCollected, AudioManager::NAME);
     engine.Events.DesubscribeFromEvent(EventID::GemCollected, AudioManager::NAME);
     engine.Events.DesubscribeFromEvent(EventID::EnemyKilled, AudioManager::NAME);
+    engine.Events.DesubscribeFromEvent(EventID::CoinCollected, TEST_NAME);  // test
+    engine.Events.DesubscribeFromEvent(EventID::CoinCollected, TEST_NAME2);  // test
+    engine.Events.DesubscribeFromEvent(EventID::EnemyKilled, TEST_NAME);    // test
+    engine.Events.DesubscribeFromEvent(EventID::EnemyKilled, TEST_NAME2);    // test
 
     // UNLOAD ASSETS
     Tex::unloadTexturesArr();

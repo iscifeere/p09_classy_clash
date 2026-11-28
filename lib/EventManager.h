@@ -37,10 +37,14 @@ public:
     std::string GetEventName(EventID event) const;
 
 private:
+    void SortEventSubscribers(size_t eventIndex);
+    void SortEventSubscribers(size_t eventIndex, size_t startIndex);
+    void PrintEventSubscribers(size_t eventIndex) const;
     void SetEventName(EventID event, const std::string& eventName);
 
     std::array<std::string, static_cast<size_t>(EventID::Count)> m_EventNames{};
     std::array<std::vector<Subscriber>, static_cast<size_t>(EventID::Count)> m_EventSubscribers{};
+    std::array<Subscriber, static_cast<size_t>(EventID::Count)> m_Subscribers{}; // TODO
     
 };
 
