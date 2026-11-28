@@ -31,7 +31,13 @@ public:
 
     static Subscriber CreateSubscriber(const std::string& ownerName, void(*logic)(EventID));
     void SubscribeToEvent(EventID event, const Subscriber& newSub);
+    // void SubscribeToEvent(EventID event, const std::vector<Subscriber>& newSubList); // TODO
+    // void SubscribeToEvent(const std::vector<EventID>& eventList, const Subscriber& newSub); // TODO
+    // void SubscribeToEvent(const std::vector<EventID>& eventList, const std::vector<Subscriber>& newSubList); // TODO
     void DesubscribeFromEvent(EventID event, const std::string& subOwnerName);
+    // void DesubscribeFromEvent(EventID event, const std::vector<std::string>& subOwnerNameList); // TODO
+    // void DesubscribeFromEvent(const std::vector<EventID>& eventList, const std::string& subOwnerName); // TODO
+    // void DesubscribeFromEvent(const std::vector<EventID>& eventList, const std::vector<std::string>& subOwnerNameList); // TODO
     void DispatchEvent(EventID event) const;
 
     std::string GetEventName(EventID event) const;
@@ -44,7 +50,6 @@ private:
 
     std::array<std::string, static_cast<size_t>(EventID::Count)> m_EventNames{};
     std::array<std::vector<Subscriber>, static_cast<size_t>(EventID::Count)> m_EventSubscribers{};
-    std::array<Subscriber, static_cast<size_t>(EventID::Count)> m_Subscribers{}; // TODO
     
 };
 
