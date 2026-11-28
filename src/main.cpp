@@ -49,12 +49,12 @@ int main(void) {
     engine.Init();
     EntityMng::init(engine.Events);
 
-    const std::string TEST_NAME{"EventTest"};   // test
-    const std::string TEST_NAME2{"EventTest2"};   // test
+    // const std::string TEST_NAME{"EventTest"};   // test
+    // const std::string TEST_NAME2{"EventTest2"};   // test
 
     // SET EVENT SUBSCRIBERS
     {
-        Subscriber audioSub{EventManager::CreateSubscriber(AudioManager::NAME, AudioManager::PlayEventSound)};
+        Subscriber audioSub{EventManager::CreateSubscriber(AudioManager::GetName(), AudioManager::PlayEventSound)};
         // Subscriber testSub{EventManager::CreateSubscriber(TEST_NAME, testFunc)};   // test
         // Subscriber testSub2{EventManager::CreateSubscriber(TEST_NAME2, test2Func)};   // test
         engine.Events.SubscribeToEvent(EventID::HeartCollected, audioSub);
@@ -115,10 +115,10 @@ int main(void) {
     std::cout << "GAME LOOP END\n" << std::endl;
 
     // DELETE EVENT SUBSCRIBERS
-    engine.Events.DesubscribeFromEvent(EventID::HeartCollected, AudioManager::NAME);
-    engine.Events.DesubscribeFromEvent(EventID::CoinCollected, AudioManager::NAME);
-    engine.Events.DesubscribeFromEvent(EventID::GemCollected, AudioManager::NAME);
-    engine.Events.DesubscribeFromEvent(EventID::EnemyKilled, AudioManager::NAME);
+    engine.Events.DesubscribeFromEvent(EventID::HeartCollected, AudioManager::GetName());
+    engine.Events.DesubscribeFromEvent(EventID::CoinCollected, AudioManager::GetName());
+    engine.Events.DesubscribeFromEvent(EventID::GemCollected, AudioManager::GetName());
+    engine.Events.DesubscribeFromEvent(EventID::EnemyKilled, AudioManager::GetName());
     // engine.Events.DesubscribeFromEvent(EventID::CoinCollected, TEST_NAME);  // test
     // engine.Events.DesubscribeFromEvent(EventID::CoinCollected, TEST_NAME2);  // test
     // engine.Events.DesubscribeFromEvent(EventID::EnemyKilled, TEST_NAME);    // test

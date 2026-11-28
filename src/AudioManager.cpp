@@ -1,7 +1,7 @@
 #include "AudioManager.h"
 
-const std::string AudioManager::NAME{"AudioManager"};
-std::unordered_map<EventID, Sound> AudioManager::m_EventSounds{};
+std::array<Sound, static_cast<size_t>(SoundID::Count)> AudioManager::m_Sounds{};
+std::unordered_map<EventID, SoundID> AudioManager::m_EventSoundID{};
 
 Sound AudioManager::SfxPlayerHit0{};
 Sound AudioManager::SfxPlayerKilled{};
@@ -50,10 +50,17 @@ void AudioManager::Init()
 {
     InitAudioDevice();
 
-    m_EventSounds[EventID::HeartCollected] = LoadSound("../assets/sfx/Health.wav");    // TODO should store references to sounds, not the actual sound
-    m_EventSounds[EventID::CoinCollected] = LoadSound("../assets/sfx/Coin_1.wav");
-    m_EventSounds[EventID::GemCollected] = LoadSound("../assets/sfx/Heart_Pick_Up.wav");
-    m_EventSounds[EventID::EnemyKilled] = LoadSound("../assets/sfx/Enemy_Killed_1.wav");
+    // for(Sound& s : m_Sounds) s = LoadSound("../assets/sfx/Blocked.wav");
+
+    m_Sounds[static_cast<size_t>(SoundID::Health)] = LoadSound("../assets/sfx/Health.wav");
+    m_Sounds[static_cast<size_t>(SoundID::Coin_1)] = LoadSound("../assets/sfx/Coin_1.wav");
+    m_Sounds[static_cast<size_t>(SoundID::Heart_Pick_Up)] = LoadSound("../assets/sfx/Heart_Pick_Up.wav");
+    m_Sounds[static_cast<size_t>(SoundID::Enemy_Killed_1)] = LoadSound("../assets/sfx/Enemy_Killed_1.wav");
+
+    m_EventSoundID[EventID::HeartCollected] = SoundID::Health;
+    m_EventSoundID[EventID::CoinCollected] = SoundID::Coin_1;
+    m_EventSoundID[EventID::GemCollected] = SoundID::Heart_Pick_Up;
+    m_EventSoundID[EventID::EnemyKilled] = SoundID::Enemy_Killed_1;
 
     SfxPlayerHit0 = LoadSound("../assets/sfx/Player_Hit_0.wav");
     SfxPlayerKilled = LoadSound("../assets/sfx/Player_Killed.wav");
@@ -101,10 +108,7 @@ void AudioManager::Init()
 
 void AudioManager::Shutdown()
 {
-    UnloadSound(m_EventSounds[EventID::HeartCollected]);
-    UnloadSound(m_EventSounds[EventID::CoinCollected]);
-    UnloadSound(m_EventSounds[EventID::GemCollected]);
-    UnloadSound(m_EventSounds[EventID::EnemyKilled]);
+    for(Sound& s : m_Sounds) UnloadSound(s);
 
     UnloadSound(SfxPlayerHit0);
     UnloadSound(SfxPlayerKilled);
@@ -154,5 +158,10 @@ void AudioManager::Shutdown()
 
 void AudioManager::PlayEventSound(EventID event)
 {
-    PlaySound(m_EventSounds[event]);
+    PlaySound(m_Sounds[ static_cast<size_t>(m_EventSoundID[event]) ]);
+}
+
+std::string AudioManager::GetName()
+{
+    return "AudioManager";
 }

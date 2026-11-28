@@ -6,6 +6,15 @@
 #include "raylib.h"
 #include "EventManager.h"
 
+enum class SoundID
+{
+    Health,
+    Coin_1,
+    Heart_Pick_Up,
+    Enemy_Killed_1,
+    Count
+};
+
 class AudioManager
 {
 public:
@@ -14,8 +23,7 @@ public:
     static void Init();
     static void Shutdown();
     static void PlayEventSound(EventID event);
-
-    static const std::string NAME;
+    static std::string GetName();
 
     static Sound SfxPlayerHit0;
     static Sound SfxPlayerKilled;
@@ -61,7 +69,8 @@ public:
     static Music Bgm_Conflict;
 
 private:
-    static std::unordered_map<EventID, Sound> m_EventSounds;
+    static std::array<Sound, static_cast<size_t>(SoundID::Count)> m_Sounds;
+    static std::unordered_map<EventID, SoundID> m_EventSoundID;
 
 };
 
