@@ -102,14 +102,14 @@ void Game::gameplayScreen(float deltaTime)
         if(g_PauseGame)
         {
             PauseMusicStream(AudioManager::Bgm_Conflict);
-            if(IsSoundPlaying(AudioManager::SfxMenu_Close)) StopSound(AudioManager::SfxMenu_Close);
-            PlaySound(AudioManager::SfxMenu_Open);
+            if(IsSoundPlaying(AudioManager::GetSound(SoundID::Menu_Close))) StopSound(AudioManager::GetSound(SoundID::Menu_Close));
+            EntityMng::Events->DispatchEvent(EventID::GamePaused);
         }
         else
         {
             ResumeMusicStream(AudioManager::Bgm_Conflict);
-            if(IsSoundPlaying(AudioManager::SfxMenu_Open)) StopSound(AudioManager::SfxMenu_Open);
-            PlaySound(AudioManager::SfxMenu_Close);
+            if(IsSoundPlaying(AudioManager::GetSound(SoundID::Menu_Open))) StopSound(AudioManager::GetSound(SoundID::Menu_Open));
+            EntityMng::Events->DispatchEvent(EventID::GameResumed);
         }
     }
 
@@ -165,7 +165,7 @@ void Game::gameplayScreen(float deltaTime)
     if(IsKeyPressed(KEY_Z))
     {
         g_ShowDebugData = !g_ShowDebugData;
-        PlaySound(AudioManager::SfxToggle_Option_1);
+        EntityMng::Events->DispatchEvent(EventID::ToggleDebugData);
     }
     #endif
     

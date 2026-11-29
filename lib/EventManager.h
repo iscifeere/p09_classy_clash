@@ -8,10 +8,26 @@
 
 enum class EventID
 {
+    PlayerWeaponSwap,
+    PlayerSwordAttack,
+    PlayerShootAttack,
+    PlayerShield,
+    PlayerMagicShield,
+    PlayerTookDamage,
+    PlayerKilled,
     HeartCollected,
     CoinCollected,
     GemCollected,
+    EnemySpottedPlayer,
+    EnemyMeleeAttack,
+    EnemyShootAttack,
     EnemyKilled,
+    MeleeAttackHit,
+    ProjectileHit,
+    GamePaused,
+    GameResumed,
+    CheatActivated,
+    ToggleDebugData,
     Count
 };
 

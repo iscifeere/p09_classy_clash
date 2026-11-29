@@ -8,10 +8,25 @@
 
 enum class SoundID
 {
-    Health,
-    Coin_1,
-    Heart_Pick_Up,
+    PlayerHit_0,
+    Player_Killed,
     Enemy_Killed_1,
+    Punch_2,
+    Punch_4,
+    Shoot_2,
+    Slash_1,
+    Shield_2,
+    Shield_3,
+    Explosion_1,
+    Health,
+    Heart_Pick_Up,
+    Coin_1,
+    Bonus_4,
+    Menu_Open,
+    Menu_Close,
+    Toggle_Option_1,
+    Misc_3,
+    Misc_6,
     Count
 };
 
@@ -23,25 +38,18 @@ public:
     static void Init();
     static void Shutdown();
     static void PlayEventSound(EventID event);
-    static std::string GetName();
 
-    static Sound SfxPlayerHit0;
-    static Sound SfxPlayerKilled;
+    static std::string GetName();
+    static const Sound& GetSound(SoundID soundID);
+
     static Sound SfxEnemy_Killed_1;
     static Sound SfxDash_1;
     static Sound SfxPunch_1;
-    static Sound SfxPunch_2;
     static Sound SfxPunch_3;
-    static Sound SfxPunch_4;
     static Sound SfxShoot_1;
-    static Sound SfxShoot_2;
-    static Sound SfxSlash_1;
     static Sound SfxSlash_2;
     static Sound SfxShield_1;
-    static Sound SfxShield_2;
-    static Sound SfxShield_3;
     static Sound SfxShield_4;
-    static Sound SfxExplosion_1;
     static Sound SfxExplosion_2;
     static Sound SfxCharge_Up_1;
     static Sound SfxHealth;
@@ -52,19 +60,13 @@ public:
     static Sound SfxBonus_1;
     static Sound SfxBonus_2;
     static Sound SfxBonus_3;
-    static Sound SfxBonus_4;
     static Sound SfxBonus_5;
-    static Sound SfxMenu_Open;
-    static Sound SfxMenu_Close;
-    static Sound SfxToggle_Option_1;
     static Sound SfxToggle_Option_2;
     static Sound SfxToggle_Option_3;
     static Sound SfxMisc_1;
     static Sound SfxMisc_2;
-    static Sound SfxMisc_3;
     static Sound SfxMisc_4;
     static Sound SfxMisc_5;
-    static Sound SfxMisc_6;
 
     static Music Bgm_Conflict;
 

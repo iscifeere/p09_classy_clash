@@ -176,14 +176,14 @@ bool Character::tick(float deltaTime){
     if(IsKeyPressed(KEY_C))
     {
         selectedWeaponSlot = !selectedWeaponSlot;
-        PlaySound(AudioManager::SfxMisc_3);
+        EntityMng::Events->DispatchEvent(EventID::PlayerWeaponSwap);
     }
 
     // shield
     if( (IsMouseButtonPressed(MOUSE_RIGHT_BUTTON) || IsKeyPressed(KEY_V)) && canShield && !isShielding )
     {
-        if(selectedWeaponSlot) PlaySound(AudioManager::SfxShield_2);
-        else PlaySound(AudioManager::SfxShield_3);
+        if(selectedWeaponSlot) EntityMng::Events->DispatchEvent(EventID::PlayerMagicShield);
+        else EntityMng::Events->DispatchEvent(EventID::PlayerShield);
     }
     if( (IsMouseButtonDown(MOUSE_RIGHT_BUTTON) || IsKeyDown(KEY_V)) && canShield )
     {
@@ -261,7 +261,7 @@ bool Character::tick(float deltaTime){
 
 void Character::deathSequence(){
     setAlive(false);
-    PlaySound(AudioManager::SfxPlayerKilled);
+    EntityMng::Events->DispatchEvent(EventID::PlayerKilled);
 }
 
 void Character::addHealth( float healthAdd ){
@@ -391,14 +391,14 @@ void Character::attackMelee()
     Vector2 direction = Vector2Normalize(Vector2Subtract( GetMousePosition(), getScreenPos() ));
     Vector2 position = Vector2Add(worldPos, Vector2Scale(direction, 100.f));
     EntityMng::spawnAttack(position, damagePerHit);
-    PlaySound(AudioManager::SfxSlash_1);
+    EntityMng::Events->DispatchEvent(EventID::PlayerSwordAttack);
     direction.x < 0.f ? rightLeft = -1.f : rightLeft = 1.f;     // face towards the attack direction
 }
 
 void Character::shootProyectile(){
     Vector2 proyectileDirection{Vector2Subtract( GetMousePosition(), getScreenPos() )};
     EntityMng::spawnProyectile(worldPos, proyectileDirection, false);
-    PlaySound(AudioManager::SfxShoot_2);
+    EntityMng::Events->DispatchEvent(EventID::PlayerShootAttack);
 }
 
 void Character::cheatGetAllUpgrades()
@@ -410,7 +410,7 @@ void Character::cheatGetAllUpgrades()
     canAutoShoot = true;
     canMoveWhileShield = true;
 
-    PlaySound(AudioManager::SfxBonus_4);
+    EntityMng::Events->DispatchEvent(EventID::CheatActivated);
 }
 
 void Character::cheatGetUpgrade(int p_UpgradeChoice)
@@ -445,7 +445,7 @@ void Character::cheatGetUpgrade(int p_UpgradeChoice)
         break;
     }
 
-    PlaySound(AudioManager::SfxBonus_4);
+    EntityMng::Events->DispatchEvent(EventID::CheatActivated);
 }
 
 void Character::takeDamage(float damage)
@@ -457,5 +457,5 @@ void Character::takeDamage(float damage)
     
     drawColor = RED;
     invul = true;
-    PlaySound(AudioManager::SfxPlayerHit0);
+    EntityMng::Events->DispatchEvent(EventID::PlayerTookDamage);
 }

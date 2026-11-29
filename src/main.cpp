@@ -54,13 +54,30 @@ int main(void) {
 
     // SET EVENT SUBSCRIBERS
     {
-        Subscriber audioSub{EventManager::CreateSubscriber(AudioManager::GetName(), AudioManager::PlayEventSound)};
+        Subscriber audioMngSub{EventManager::CreateSubscriber(AudioManager::GetName(), AudioManager::PlayEventSound)};
         // Subscriber testSub{EventManager::CreateSubscriber(TEST_NAME, testFunc)};   // test
         // Subscriber testSub2{EventManager::CreateSubscriber(TEST_NAME2, test2Func)};   // test
-        engine.Events.SubscribeToEvent(EventID::HeartCollected, audioSub);
-        engine.Events.SubscribeToEvent(EventID::CoinCollected, audioSub);
-        engine.Events.SubscribeToEvent(EventID::GemCollected, audioSub);
-        engine.Events.SubscribeToEvent(EventID::EnemyKilled, audioSub);
+
+        engine.Events.SubscribeToEvent(EventID::PlayerWeaponSwap, audioMngSub);
+        engine.Events.SubscribeToEvent(EventID::PlayerSwordAttack, audioMngSub);
+        engine.Events.SubscribeToEvent(EventID::PlayerShootAttack, audioMngSub);
+        engine.Events.SubscribeToEvent(EventID::PlayerShield, audioMngSub);
+        engine.Events.SubscribeToEvent(EventID::PlayerMagicShield, audioMngSub);
+        engine.Events.SubscribeToEvent(EventID::PlayerTookDamage, audioMngSub);
+        engine.Events.SubscribeToEvent(EventID::PlayerKilled, audioMngSub);
+        engine.Events.SubscribeToEvent(EventID::HeartCollected, audioMngSub);
+        engine.Events.SubscribeToEvent(EventID::CoinCollected, audioMngSub);
+        engine.Events.SubscribeToEvent(EventID::GemCollected, audioMngSub);
+        engine.Events.SubscribeToEvent(EventID::EnemySpottedPlayer, audioMngSub);
+        engine.Events.SubscribeToEvent(EventID::EnemyMeleeAttack, audioMngSub);
+        engine.Events.SubscribeToEvent(EventID::EnemyShootAttack, audioMngSub);
+        engine.Events.SubscribeToEvent(EventID::EnemyKilled, audioMngSub);
+        engine.Events.SubscribeToEvent(EventID::MeleeAttackHit, audioMngSub);
+        engine.Events.SubscribeToEvent(EventID::ProjectileHit, audioMngSub);
+        engine.Events.SubscribeToEvent(EventID::GamePaused, audioMngSub);
+        engine.Events.SubscribeToEvent(EventID::GameResumed, audioMngSub);
+        engine.Events.SubscribeToEvent(EventID::CheatActivated, audioMngSub);
+        engine.Events.SubscribeToEvent(EventID::ToggleDebugData, audioMngSub);
         // engine.Events.SubscribeToEvent(EventID::CoinCollected, testSub); // test
         // engine.Events.SubscribeToEvent(EventID::EnemyKilled, testSub);  // test
         // engine.Events.SubscribeToEvent(EventID::CoinCollected, testSub2); // test
@@ -115,10 +132,26 @@ int main(void) {
     std::cout << "GAME LOOP END\n" << std::endl;
 
     // DELETE EVENT SUBSCRIBERS
+    engine.Events.DesubscribeFromEvent(EventID::PlayerWeaponSwap, AudioManager::GetName());
+    engine.Events.DesubscribeFromEvent(EventID::PlayerSwordAttack, AudioManager::GetName());
+    engine.Events.DesubscribeFromEvent(EventID::PlayerShootAttack, AudioManager::GetName());
+    engine.Events.DesubscribeFromEvent(EventID::PlayerShield, AudioManager::GetName());
+    engine.Events.DesubscribeFromEvent(EventID::PlayerMagicShield, AudioManager::GetName());
+    engine.Events.DesubscribeFromEvent(EventID::PlayerTookDamage, AudioManager::GetName());
+    engine.Events.DesubscribeFromEvent(EventID::PlayerKilled, AudioManager::GetName());
     engine.Events.DesubscribeFromEvent(EventID::HeartCollected, AudioManager::GetName());
     engine.Events.DesubscribeFromEvent(EventID::CoinCollected, AudioManager::GetName());
     engine.Events.DesubscribeFromEvent(EventID::GemCollected, AudioManager::GetName());
+    engine.Events.DesubscribeFromEvent(EventID::EnemySpottedPlayer, AudioManager::GetName());
+    engine.Events.DesubscribeFromEvent(EventID::EnemyMeleeAttack, AudioManager::GetName());
+    engine.Events.DesubscribeFromEvent(EventID::EnemyShootAttack, AudioManager::GetName());
     engine.Events.DesubscribeFromEvent(EventID::EnemyKilled, AudioManager::GetName());
+    engine.Events.DesubscribeFromEvent(EventID::MeleeAttackHit, AudioManager::GetName());
+    engine.Events.DesubscribeFromEvent(EventID::ProjectileHit, AudioManager::GetName());
+    engine.Events.DesubscribeFromEvent(EventID::GamePaused, AudioManager::GetName());
+    engine.Events.DesubscribeFromEvent(EventID::GameResumed, AudioManager::GetName());
+    engine.Events.DesubscribeFromEvent(EventID::CheatActivated, AudioManager::GetName());
+    engine.Events.DesubscribeFromEvent(EventID::ToggleDebugData, AudioManager::GetName());
     // engine.Events.DesubscribeFromEvent(EventID::CoinCollected, TEST_NAME);  // test
     // engine.Events.DesubscribeFromEvent(EventID::CoinCollected, TEST_NAME2);  // test
     // engine.Events.DesubscribeFromEvent(EventID::EnemyKilled, TEST_NAME);    // test

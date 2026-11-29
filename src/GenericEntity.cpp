@@ -111,7 +111,7 @@ void GenEntity::render(){
 void GenEntity::checkPlayerCollision(){
     if( CheckCollisionRecs(getCollisionRec(), player->getHurtRec()) ){
             player->takeDamage(10);
-            PlaySound(AudioManager::SfxExplosion_1);
+            EntityMng::Events->DispatchEvent(EventID::ProjectileHit);
             setAlive(false);
         }
 }
