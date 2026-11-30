@@ -30,6 +30,8 @@ Sound AudioManager::SfxMisc_4{};
 Sound AudioManager::SfxMisc_5{};
 
 Music AudioManager::Bgm_Conflict{};
+Music AudioManager::Bgm_Mirage{};
+Music AudioManager::Bgm_QE2{};
 
 void AudioManager::Init()
 {
@@ -111,6 +113,8 @@ void AudioManager::Init()
     SfxMisc_5 = LoadSound("../assets/sfx/Misc_5.wav");
 
     Bgm_Conflict = LoadMusicStream("../assets/music/Conflict.wav");
+    Bgm_Mirage = LoadMusicStream("../assets/music/Mirage.wav");
+    Bgm_QE2 = LoadMusicStream("../assets/music/QE2.wav");
 }
 
 void AudioManager::Shutdown()
@@ -144,6 +148,8 @@ void AudioManager::Shutdown()
     UnloadSound(SfxMisc_5);
 
     UnloadMusicStream(Bgm_Conflict);
+    UnloadMusicStream(Bgm_Mirage);
+    UnloadMusicStream(Bgm_QE2);
 
     CloseAudioDevice();
 }

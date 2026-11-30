@@ -2,6 +2,7 @@
 #define GAME_H
 
 #include "raylib.h"
+#include "GameLevel.h"
 
 class Game
 {
@@ -21,6 +22,7 @@ private:
 
     int gameState{};    // which screen to render
     int m_currentGameLevel{};
+    GameLevel m_CurrentLevelData{};
 };
 
 inline bool g_PauseGame{false};

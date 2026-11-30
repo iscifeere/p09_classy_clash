@@ -61,6 +61,7 @@ public:
     static void showEntitiesDebugData();
     static void renderEntities();
     static void clearEntityPools();
+    static void clearPropPool();
     static void logEntityArrayStatus();
 
     static void showPlayerScore();

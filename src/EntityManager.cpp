@@ -474,12 +474,12 @@ void EntityMng::checkEnemyCollisions(){
 
 void EntityMng::tickEntities(float deltaTime){
     i_EntitiesEnd = 0;
+    i_AttacksStart = 0;
+    i_AttacksEnd = 0;
     i_EnemiesStart = 0;
     i_EnemiesEnd = 0;
     i_ProyectilesStart = 0;
     i_ProyectilesEnd = 0;
-    i_AttacksStart = 0;
-    i_AttacksEnd = 0;
 
     player.tick(deltaTime);
     // add player to active entities
@@ -595,30 +595,31 @@ void EntityMng::renderEntities(){
     }
 }
 
-void EntityMng::clearEntityPools(){
-    for(auto& item : itemPool){
-        if(item.getAlive()) item.setAlive(false);
-    }
-    for(auto& enemy : enemyPool){
-        if(enemy.getAlive()) enemy.setAlive(false);
-    }
-    for(auto& proyectile : proyectilePool){
-        if(proyectile.getAlive()) proyectile.setAlive(false);
-    }
-    
-    // props pool must not get cleared
+void EntityMng::clearEntityPools(){     // prop pool not included
+    for(auto& attackEntity : attackEntityPool) attackEntity.setAlive(false);
+    for(auto& enemy : enemyPool) enemy.setAlive(false);
+    for(auto& item : itemPool) item.setAlive(false);
+    for(auto& proyectile : proyectilePool) proyectile.setAlive(false);
 
     for(auto& variant : activeEntities){    // resetting array of pointers
         variant.emplace<0>(nullptr);
     }
 
     i_EntitiesEnd = 0;
+    i_AttacksStart = 0;
+    i_AttacksEnd = 0;
     i_EnemiesStart = 0;
     i_EnemiesEnd = 0;
     i_ProyectilesStart = 0;
     i_ProyectilesEnd = 0;
 
     std::cout << "EntityManager: [Entity pools cleared]" << std::endl;
+}
+
+void EntityMng::clearPropPool(){
+    for(auto& prop : propPool) prop.setAlive(false);
+
+    std::cout << "EntityManager: [Prop pool cleared]" << std::endl;
 }
 
 void EntityMng::logEntityArrayStatus(){

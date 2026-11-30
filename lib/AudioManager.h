@@ -69,6 +69,8 @@ public:
     static Sound SfxMisc_5;
 
     static Music Bgm_Conflict;
+    static Music Bgm_Mirage;
+    static Music Bgm_QE2;
 
 private:
     static std::array<Sound, static_cast<size_t>(SoundID::Count)> m_Sounds;

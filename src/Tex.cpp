@@ -6,6 +6,7 @@ Vector2 Tex::halfWinSize{};
 Vector2 Tex::fullWinSize{};
 
 Texture2D Tex::texture_map{};
+Texture2D Tex::texture_map_2{};
 Texture2D Tex::texture_heart{};
 Texture2D Tex::texture_heart_2{};
 Texture2D Tex::texture_coin{};
@@ -36,6 +37,7 @@ Texture2D Tex::texture_red_run{};
 
 Texture2D* Tex::ptrArray_textures[]{        // array w/ every texture's ptr
     &texture_map,
+    &texture_map_2,
     &texture_heart,
     &texture_heart_2,
     &texture_coin,
@@ -66,7 +68,8 @@ Texture2D* Tex::ptrArray_textures[]{        // array w/ every texture's ptr
 };
 
 const char* Tex::pathArray_textures[]{      // array w/ every texture's path to file
-    "../assets/nature_tileset/mapaMundo-1.png",
+    "../assets/nature_tileset/mapForest.png",
+    "../assets/nature_tileset/mapIsland.png",
     "../assets/characters/heart.png",
     "../assets/characters/heart-2-sprite-sheet.png",
     "../assets/characters/MonedaD.png",

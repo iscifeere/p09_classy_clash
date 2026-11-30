@@ -1,6 +1,7 @@
 #include "Game.h"
 #include "Tex.h"
 #include "EntityManager.h"
+#include "Levels.h"
 
 #define TITLE_SCREEN 0
 #define GAME_PLAY 1
@@ -73,18 +74,30 @@ void Game::challengeScreen()
     if(IsKeyPressed(KEY_ENTER))
     {
         gameState = GAME_PLAY;
+
+        // RESET ALL ENTITIES
         EntityMng::player.resetState();
         EntityMng::clearEntityPools();
+        EntityMng::clearPropPool();
         EntityMng::spawnRandomEnemies();
+
+        // LOAD LEVEL DATA
+        m_CurrentLevelData = g_Levels[m_currentGameLevel-1];
+        for(const auto& prop : m_CurrentLevelData.Props)
+        {
+            EntityMng::spawnProp(prop.Pos, prop.Data);
+        }
+        EntityMng::player.setWorldPos(m_CurrentLevelData.PlayerSpawnPos);
+
         g_PauseGame = false;
-        SetMusicVolume(AudioManager::Bgm_Conflict, 0.65f);
-        PlayMusicStream(AudioManager::Bgm_Conflict);
+        SetMusicVolume(*m_CurrentLevelData.BackgroundMusic, m_CurrentLevelData.MusicVolume);
+        PlayMusicStream(*m_CurrentLevelData.BackgroundMusic);
     }
 }
 
 void Game::gameplayScreen(float deltaTime)
 {
-    UpdateMusicStream(AudioManager::Bgm_Conflict);
+    UpdateMusicStream(*m_CurrentLevelData.BackgroundMusic);
 
     ClearBackground(PURPLE);
 
@@ -101,13 +114,13 @@ void Game::gameplayScreen(float deltaTime)
         g_PauseGame = !g_PauseGame;
         if(g_PauseGame)
         {
-            PauseMusicStream(AudioManager::Bgm_Conflict);
+            PauseMusicStream(*m_CurrentLevelData.BackgroundMusic);
             if(IsSoundPlaying(AudioManager::GetSound(SoundID::Menu_Close))) StopSound(AudioManager::GetSound(SoundID::Menu_Close));
             EntityMng::Events->DispatchEvent(EventID::GamePaused);
         }
         else
         {
-            ResumeMusicStream(AudioManager::Bgm_Conflict);
+            ResumeMusicStream(*m_CurrentLevelData.BackgroundMusic);
             if(IsSoundPlaying(AudioManager::GetSound(SoundID::Menu_Open))) StopSound(AudioManager::GetSound(SoundID::Menu_Open));
             EntityMng::Events->DispatchEvent(EventID::GameResumed);
         }
@@ -125,22 +138,22 @@ void Game::gameplayScreen(float deltaTime)
     // update map position
     Vector2 mapPos = Vector2Scale(Vector2Subtract(EntityMng::player.getWorldPos(), g_MapPosCorrection), -1.f);
     // draw the map
-    DrawTextureEx(Tex::texture_map, mapPos, 0.0, Tex::MAP_SCALE, WHITE);
+    DrawTextureEx(*m_CurrentLevelData.MapTexture, mapPos, 0.0, Tex::MAP_SCALE, WHITE);
 
     // game over if dead
     if(!EntityMng::player.getAlive())
     {
         gameState = GAME_OVER;  // go to game over screen
-        StopMusicStream(AudioManager::Bgm_Conflict);
+        StopMusicStream(*m_CurrentLevelData.BackgroundMusic);
         gameOverScreen();
         return;
     }
     else if(EntityMng::player.getWinCondition())
     {
+        StopMusicStream(*m_CurrentLevelData.BackgroundMusic);
         m_currentGameLevel++;
-        StopMusicStream(AudioManager::Bgm_Conflict);
 
-        if(m_currentGameLevel >= 4)
+        if(m_currentGameLevel > g_LEVEL_COUNT)
         {
             gameState = VICTORY_SCREEN;
             victoryScreen();
@@ -269,7 +282,7 @@ void Game::gameplayScreen(float deltaTime)
         DrawText(TextFormat("mX: %01.01f",cursorPosition.x), 55.f, 215.f, 30, WHITE);
         DrawText(TextFormat("mY: %01.01f",cursorPosition.y), 55.f, 245.f, 30, WHITE);
 
-        // reset game with key
+        // reset level with key
         if(IsKeyPressed(KEY_J))
         {
             EntityMng::player.resetState();
@@ -304,7 +317,7 @@ void Game::gameOverScreen()
     {
         EntityMng::player.resurrect();
         gameState = GAME_PLAY;
-        PlayMusicStream(AudioManager::Bgm_Conflict);
+        PlayMusicStream(*m_CurrentLevelData.BackgroundMusic);
     }
     else if(IsKeyPressed(KEY_J))    // reset level
     {

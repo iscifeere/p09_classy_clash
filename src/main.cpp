@@ -14,6 +14,7 @@
 #include <string>
 #include <cmath>
 #include "Game.h"
+#include "Levels.h"
 
 const char *prev_dir{ GetWorkingDirectory() };
 const char *app_dir{ GetApplicationDirectory() };
@@ -89,14 +90,11 @@ int main(void) {
         static_cast<float>(Tex::winSize[1])*0.5f - Tex::texture_knight_idle.height*Tex::MAP_SCALE*0.5f
     };
 
-    EntityMng::player.setWorldPos(Vector2Scale(Tex::halfWinSize, 2.f));
-
-    EntityMng::spawnProp(Vector2{1584.f, 1184.f}, &ROCK_PROPDATA);
-    EntityMng::spawnProp(Vector2{1184.f, 1584.f}, &LOG_PROPDATA);
-    EntityMng::spawnProp(Vector2{2184.f, 1584.f}, &SIGN_PROPDATA);
-    EntityMng::spawnProp(Vector2{4049.f, 1757.f}, &SIGN_PROPDATA);
-    EntityMng::spawnProp(Vector2{4048.f, 3293.f}, &SIGN_PROPDATA);
-    EntityMng::spawnProp(Vector2{3048.f, 2293.f}, &TREE_PROPDATA);
+    // SET PLAYER SPAWN POINT
+    for(auto& level : g_Levels)
+    {
+        level.PlayerSpawnPos = Vector2Scale(Tex::halfWinSize, 2.f);
+    }
 
     // finish textures load | change to previous working directory
     ChangeDirectory(prev_dir);

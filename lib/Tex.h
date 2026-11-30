@@ -9,6 +9,7 @@ public:
     Tex() = delete;
 
     static Texture2D texture_map;
+    static Texture2D texture_map_2;
     static Texture2D texture_heart;
     static Texture2D texture_heart_2;
     static Texture2D texture_coin;
