@@ -19,18 +19,18 @@ inline std::array<GameLevel, g_LEVEL_COUNT> g_Levels =
             GameLevel::PropBlueprint{Vector2{3048.f, 2293.f}, &TREE_PROPDATA}
         },
         .MapTexture = &Tex::texture_map,
-        .BackgroundMusic = &AudioManager::Bgm_QE2,
+        .BackgroundMusic = &AudioManager::GetMusic(MusicID::QE2),
         .MusicVolume = 0.65f
     },
     GameLevel
     {
         .MapTexture = &Tex::texture_map_2,
-        .BackgroundMusic = &AudioManager::Bgm_Conflict,
+        .BackgroundMusic = &AudioManager::GetMusic(MusicID::Conflict),
         .MusicVolume = 0.6f
     },
     GameLevel
     {
-        .BackgroundMusic = &AudioManager::Bgm_Mirage,
+        .BackgroundMusic = &AudioManager::GetMusic(MusicID::Mirage),
         .MusicVolume = 0.9f
     }
 };

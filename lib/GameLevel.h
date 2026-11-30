@@ -16,7 +16,7 @@ struct GameLevel
     std::vector<PropBlueprint> Props{};
 
     const Texture2D* MapTexture{&Tex::texture_map};
-    const Music* BackgroundMusic{&AudioManager::Bgm_Conflict};
+    const Music* BackgroundMusic{&AudioManager::GetMusic(MusicID::Conflict)};
     float MusicVolume{1.f};
 
     Vector2 PlayerSpawnPos{};
