@@ -13,6 +13,7 @@
 #include <array>
 #include <variant>
 #include <functional>
+#include "GameLevel.h"
 
 using EntityVariant = std::variant<Character*, Enemy*, Item*, GenEntity*, Prop*, SwordSlash*>;
 
@@ -66,6 +67,8 @@ public:
 
     static void showPlayerScore();
     static void spawnRandomEnemies();
+    static void spawnLevelEnemies(const GameLevel& level);
+    static void spawnLevelProps(const GameLevel& level);
 
     static Enemy* getNearestEnemy(Enemy* this_enemy);
     static Enemy* getNearestEnemyByType(Enemy* this_enemy);

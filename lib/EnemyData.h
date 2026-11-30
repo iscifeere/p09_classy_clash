@@ -55,11 +55,11 @@ struct enemyData
     void (*actionLogic)(Enemy& thisEnemy, Character* player, const float& deltaTime) = EnemyBehaviourManager::fleeTarget;
 };
 
-const enemyData DEFAULT_ENEMYDATA
+inline const enemyData DEFAULT_ENEMYDATA
 {
 
 };
-const enemyData SLIME_ENEMYDATA
+inline const enemyData SLIME_ENEMYDATA
 {
     .texture_idle = &Tex::texture_slime_idle,
     .texture_run = &Tex::texture_slime_run,
@@ -76,7 +76,7 @@ const enemyData SLIME_ENEMYDATA
     .transitionLogic = EnemyBehaviourManager::playerSpottedSequence,
     .actionLogic = EnemyBehaviourManager::fleeTarget
 };
-const enemyData SLIME_BLUE_ENEMYDATA
+inline const enemyData SLIME_BLUE_ENEMYDATA
 {
     .texture_idle = &Tex::texture_slime_blue_idle,
     .texture_run = &Tex::texture_slime_blue_run,
@@ -93,7 +93,7 @@ const enemyData SLIME_BLUE_ENEMYDATA
     .transitionLogic = EnemyBehaviourManager::playerSpottedSequence,
     .actionLogic = EnemyBehaviourManager::chaseTarget
 };
-const enemyData MADKNIGHT_ENEMYDATA
+inline const enemyData MADKNIGHT_ENEMYDATA
 {
     .texture_idle = &Tex::texture_madknight_idle,
     .texture_run = &Tex::texture_madknight_run,
@@ -117,7 +117,7 @@ const enemyData MADKNIGHT_ENEMYDATA
     .transitionLogic = EnemyBehaviourManager::playerSpottedSequence,
     .actionLogic = EnemyBehaviourManager::shootTarget
 };
-const enemyData RED_ENEMYDATA
+inline const enemyData RED_ENEMYDATA
 {
     .texture_idle = &Tex::texture_red_idle,
     .texture_run = &Tex::texture_red_run,
@@ -140,7 +140,7 @@ const enemyData RED_ENEMYDATA
     .transitionLogic = EnemyBehaviourManager::playerSpottedSequence,
     .actionLogic = EnemyBehaviourManager::chaseTarget
 };
-const enemyData GOBLIN_ENEMYDATA
+inline const enemyData GOBLIN_ENEMYDATA
 {
     .texture_idle = &Tex::texture_goblin_idle,
     .texture_run = &Tex::texture_goblin_run,
@@ -164,7 +164,7 @@ const enemyData GOBLIN_ENEMYDATA
     .transitionLogic = EnemyBehaviourManager::playerSpottedSequence,
     .actionLogic = EnemyBehaviourManager::chaseTarget
 };
-const enemyData* ENEMYDATA_ARR[]
+inline const enemyData* ENEMYDATA_ARR[]
 {
     &SLIME_ENEMYDATA,
     &SLIME_BLUE_ENEMYDATA,

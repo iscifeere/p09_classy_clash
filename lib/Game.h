@@ -21,7 +21,7 @@ private:
     void victoryScreen();
 
     int gameState{};    // which screen to render
-    int m_currentGameLevel{};
+    int m_CurrentLevelNumber{};
     GameLevel m_CurrentLevelData{};
 };
 

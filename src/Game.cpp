@@ -56,7 +56,7 @@ void Game::titleScreen()
     if(IsKeyPressed(KEY_ENTER))
     {
         gameState = CHALLENGE_SCREEN;
-        m_currentGameLevel = 1;
+        m_CurrentLevelNumber = 1;
     }
 
     DrawText("Classy Clash", static_cast<float>(Tex::winSize[0])*0.33f, static_cast<float>(Tex::winSize[1])*0.33f, 50, WHITE);
@@ -67,7 +67,7 @@ void Game::challengeScreen()
 {
     ClearBackground(BLACK);
 
-    DrawText(TextFormat("LEVEL %i",m_currentGameLevel), static_cast<float>(Tex::winSize[0])*0.33f, static_cast<float>(Tex::winSize[1])*0.25f, 50, WHITE);
+    DrawText(TextFormat("LEVEL %i",m_CurrentLevelNumber), static_cast<float>(Tex::winSize[0])*0.33f, static_cast<float>(Tex::winSize[1])*0.25f, 50, WHITE);
     DrawText("Challenge: Kill 7 enemies", static_cast<float>(Tex::winSize[0])*0.15f, static_cast<float>(Tex::winSize[1])*0.45f, 50, RED);
     DrawText("(press Enter)", static_cast<float>(Tex::winSize[0])*0.33f, static_cast<float>(Tex::winSize[1])*0.7f, 30, YELLOW);
     
@@ -76,22 +76,21 @@ void Game::challengeScreen()
         gameState = GAME_PLAY;
 
         // RESET ALL ENTITIES
-        EntityMng::player.resetState();
-        EntityMng::clearEntityPools();
         EntityMng::clearPropPool();
-        EntityMng::spawnRandomEnemies();
+        EntityMng::clearEntityPools();
+        EntityMng::player.resetState();
 
         // LOAD LEVEL DATA
-        m_CurrentLevelData = g_Levels[m_currentGameLevel-1];
-        for(const auto& prop : m_CurrentLevelData.Props)
-        {
-            EntityMng::spawnProp(prop.Pos, prop.Data);
-        }
+        m_CurrentLevelData = g_Levels[m_CurrentLevelNumber-1];
+
+        EntityMng::spawnLevelProps(m_CurrentLevelData);
+        EntityMng::spawnLevelEnemies(m_CurrentLevelData);
         EntityMng::player.setWorldPos(m_CurrentLevelData.PlayerSpawnPos);
 
-        g_PauseGame = false;
         SetMusicVolume(*m_CurrentLevelData.BackgroundMusic, m_CurrentLevelData.MusicVolume);
         PlayMusicStream(*m_CurrentLevelData.BackgroundMusic);
+
+        g_PauseGame = false;
     }
 }
 
@@ -151,9 +150,9 @@ void Game::gameplayScreen(float deltaTime)
     else if(EntityMng::player.getWinCondition())
     {
         StopMusicStream(*m_CurrentLevelData.BackgroundMusic);
-        m_currentGameLevel++;
+        m_CurrentLevelNumber++;
 
-        if(m_currentGameLevel > g_LEVEL_COUNT)
+        if(m_CurrentLevelNumber > g_LEVEL_COUNT)
         {
             gameState = VICTORY_SCREEN;
             victoryScreen();
@@ -287,7 +286,7 @@ void Game::gameplayScreen(float deltaTime)
         {
             EntityMng::player.resetState();
             EntityMng::clearEntityPools();
-            EntityMng::spawnRandomEnemies();
+            EntityMng::spawnLevelEnemies(m_CurrentLevelData);
             g_PauseGame = false;
             g_ShowDebugData = false;
             return;
@@ -327,7 +326,7 @@ void Game::gameOverScreen()
     {
         EntityMng::player.resetState();
         EntityMng::clearEntityPools();
-        m_currentGameLevel = 0;
+        m_CurrentLevelNumber = 0;
         gameState = TITLE_SCREEN;
     }
 
@@ -342,14 +341,14 @@ void Game::victoryScreen()
 
     if(IsKeyPressed(KEY_J))    // reset level
     {
-        m_currentGameLevel--;
+        m_CurrentLevelNumber--;
         gameState = CHALLENGE_SCREEN;
     }
     else if(IsKeyPressed(KEY_ENTER))    // reset and return to title screen
     {
         EntityMng::player.resetState();
         EntityMng::clearEntityPools();
-        m_currentGameLevel = 0;
+        m_CurrentLevelNumber = 0;
         gameState = TITLE_SCREEN;
     }
 

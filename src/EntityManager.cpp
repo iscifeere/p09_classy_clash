@@ -673,6 +673,46 @@ void EntityMng::spawnRandomEnemies(){
     }
 }
 
+void EntityMng::spawnLevelEnemies(const GameLevel& level){
+    Vector2 newEnemyPos{};
+    int randomNumber{};
+    size_t randomEnemyIndex{};
+    int spawnRateSum{};
+    int totalSpawnRate{};
+
+    for(const auto& enemy : level.Enemies){
+        totalSpawnRate += enemy.SpawnRate;
+    }
+
+    for(int i{} ; i < level.NumberOfEnemies ; ++i){
+        newEnemyPos = {
+            static_cast<float>(GetRandomValue(1500,5350)),
+            static_cast<float>(GetRandomValue(1500,5350))
+        };
+
+        // randomEnemyIndex = GetRandomValue(0, level.Enemies.size()-1);
+        randomNumber = GetRandomValue(1, totalSpawnRate);
+
+        spawnRateSum = {};
+        randomEnemyIndex = {};
+        for(size_t index{0} ; index < level.Enemies.size() ; ++index){
+            spawnRateSum += level.Enemies[index].SpawnRate;
+            if(randomNumber <= spawnRateSum){
+                randomEnemyIndex = index;
+                break;
+            }
+        }
+
+        spawnEnemy(newEnemyPos, level.Enemies[randomEnemyIndex].EnemyData);
+    }
+}
+
+void EntityMng::spawnLevelProps(const GameLevel& level){
+    for(const auto& prop : level.Props){
+        spawnProp(prop.Pos, prop.Data);
+    }
+}
+
 Enemy* EntityMng::getNearestEnemy(Enemy* this_enemy){   // returns a pointer to the nearest enemy
     Enemy* nearestEnemy{nullptr};
     float distanceToNearestEnemy{};
