@@ -131,9 +131,9 @@ inline const enemyData RED_ENEMYDATA
     .enemyType = EnemyType::ENEMY_RED,
     .collisionBox = {
         .x = 0.25f,
-        .y = 0.25f,
+        .y = 0.80f,
         .width = 0.5f,
-        .height = 0.5f
+        .height = 0.20f
     },
     .item_drop = &GEM_ITEMDATA,
     .idleLogic = EnemyBehaviourManager::idleWanderingAlert,
