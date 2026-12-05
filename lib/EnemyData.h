@@ -71,6 +71,12 @@ inline const enemyData SLIME_ENEMYDATA
     .damage = 5.f,
     .chase_radius = 300.f,
     .enemyType = EnemyType::ENEMY_SLIME,
+    .collisionBox = {
+        .x = 0.1f,
+        .y = 0.4f,
+        .width = 0.8f,
+        .height = 0.5f
+    },
     .item_drop = &HEART_2_ITEMDATA,
     .idleLogic = EnemyBehaviourManager::idleWandering,
     .transitionLogic = EnemyBehaviourManager::playerSpottedSequence,
@@ -88,6 +94,12 @@ inline const enemyData SLIME_BLUE_ENEMYDATA
     .damage = 10.f,
     .chase_radius = 400.f,
     .enemyType = EnemyType::ENEMY_SLIME_BLUE,
+    .collisionBox = {
+        .x = 0.1f,
+        .y = 0.4f,
+        .width = 0.8f,
+        .height = 0.5f
+    },
     .item_drop = &HEART_3_ITEMDATA,
     .idleLogic = EnemyBehaviourManager::idleWandering,
     .transitionLogic = EnemyBehaviourManager::playerSpottedSequence,
